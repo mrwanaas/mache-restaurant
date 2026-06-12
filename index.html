@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mâche — Restaurant Gastronomique · Paris 10e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --forest: #1a2e1f;
+    --forest-mid: #2d4a35;
+    --forest-light: #3d6045;
+    --sage: #5a7a5e;
+    --terra: #c85a2f;
+    --terra-light: #e07a52;
+    --terra-dark: #a0451f;
+    --ochre: #d4a052;
+    --ochre-light: #e8c080;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --warm-gray: #f0ece4;
+    --charcoal: #1e1e1c;
+    --display: 'Cormorant Garamond', Georgia, serif;
+    --body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem; height: 72px;
+    background: var(--forest);
+    transition: box-shadow 0.3s;
+  }
+  .nav.scrolled { box-shadow: 0 1px 20px rgba(0,0,0,0.35); }
+  .nav-logo {
+    font-family: var(--display); font-size: 30px; font-weight: 300;
+    color: var(--cream); letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none; flex-shrink: 0;
+  }
+  .nav-links {
+    display: flex; gap: 2.8rem; align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(245,240,232,0.65); font-size: 11px; font-weight: 400;
+    letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+    transition: color 0.2s; white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--ochre); }
+  .nav-cta {
+    background: var(--terra); color: #fff; border: none;
+    padding: 11px 26px; font-family: var(--body); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s; flex-shrink: 0; text-decoration: none;
+    display: inline-flex; align-items: center;
+  }
+  .nav-cta:hover { background: var(--terra-light); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh; background: var(--forest);
+    display: grid; grid-template-columns: 55% 45%;
+    padding-top: 72px; position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3.5rem 5rem 4.5rem; position: relative; z-index: 2;
+  }
+  .eyebrow {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--ochre);
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 2.2rem;
+  }
+  .eyebrow::before {
+    content: ''; display: block; width: 36px; height: 1px; background: var(--ochre); flex-shrink: 0;
+  }
+  .hero-title {
+    font-family: var(--display); font-size: 88px; font-weight: 300;
+    color: var(--cream); line-height: 0.9; letter-spacing: -0.01em;
+    margin-bottom: 2.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--ochre); display: block; }
+  .hero-sub {
+    font-size: 14px; font-weight: 300; color: rgba(245,240,232,0.58);
+    line-height: 1.85; max-width: 360px; margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--terra); color: #fff; border: none;
+    padding: 15px 34px; font-family: var(--body); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--terra-light); }
+  .btn-ghost {
+    background: transparent; border: 1px solid rgba(245,240,232,0.28);
+    color: var(--cream); padding: 14px 34px; font-family: var(--body);
+    font-size: 11px; font-weight: 400; letter-spacing: 0.2em;
+    text-transform: uppercase; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--ochre); color: var(--ochre); }
+  .hero-geo {
+    display: flex; gap: 7px; align-items: flex-end;
+    margin-top: 4rem;
+  }
+  .geo-block { width: 7px; background: var(--terra); }
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    filter: brightness(0.72) saturate(1.1);
+    display: block;
+  }
+  .hero-fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--forest) 0%, rgba(26,46,31,0.2) 40%, transparent 100%);
+  }
+  .michelin-badge {
+    position: absolute; bottom: 3rem; right: 2.5rem;
+    background: var(--terra); color: #fff;
+    padding: 14px 22px; text-align: center; z-index: 2;
+  }
+  .michelin-badge .m-icon { font-size: 24px; line-height: 1; }
+  .michelin-badge .m-text { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; margin-top: 5px; line-height: 1.5; opacity: 0.9; }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    background: var(--terra); height: 46px; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .marquee-track {
+    display: flex; white-space: nowrap; gap: 0;
+    animation: scroll-left 22s linear infinite;
+  }
+  .marquee-track span {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.9); font-weight: 400; padding: 0 2.5rem;
+  }
+  .marquee-track .dot { color: rgba(255,255,255,0.35); padding: 0 0.5rem; }
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION LABELS ─── */
+  .label {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.28em;
+    text-transform: uppercase; margin-bottom: 1.4rem;
+  }
+  .label-terra { color: var(--terra); }
+  .label-ochre { color: var(--ochre); }
+  .label-sage { color: var(--sage); }
+  .display {
+    font-family: var(--display); font-weight: 300; line-height: 1.05;
+  }
+  .display em { font-style: italic; }
+
+  /* ─── PHILOSOPHY ─── */
+  .philosophy {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 85vh; background: var(--cream);
+  }
+  .philosophy-text {
+    padding: 7rem 4rem 7rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .philosophy-text .display { font-size: 58px; color: var(--forest); margin-bottom: 2rem; }
+  .philosophy-text p {
+    font-size: 14px; font-weight: 300; color: #4a4a44;
+    line-height: 1.9; margin-bottom: 1.4rem; max-width: 440px;
+  }
+  .philosophy-visual {
+    position: relative; overflow: hidden;
+  }
+  .philosophy-img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.88) brightness(0.9);
+  }
+  .phi-accent-tl {
+    position: absolute; top: -18px; right: -18px;
+    width: 88px; height: 88px; background: var(--terra); z-index: 2;
+  }
+  .phi-accent-br {
+    position: absolute; bottom: -14px; left: -14px;
+    width: 56px; height: 56px; background: var(--ochre); z-index: 2;
+  }
+  .phi-quote {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+    background: rgba(26,46,31,0.88); padding: 2rem 2.5rem;
+  }
+  .phi-quote blockquote {
+    font-family: var(--display); font-size: 19px; font-weight: 300;
+    font-style: italic; color: var(--cream); line-height: 1.5;
+  }
+  .phi-quote cite {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ochre); margin-top: 0.6rem; display: block; font-style: normal;
+  }
+
+  /* ─── MENUS ─── */
+  .menus-section {
+    background: var(--forest); padding: 7rem 4.5rem;
+  }
+  .menus-top {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2.5rem; margin-bottom: 3.5rem;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .menus-top .display { font-size: 48px; color: var(--cream); }
+  .tabs { display: flex; }
+  .tab {
+    padding: 11px 28px; font-family: var(--body); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border: none;
+    border: 1px solid rgba(255,255,255,0.18); background: transparent;
+    color: rgba(245,240,232,0.45); transition: all 0.2s;
+  }
+  .tab:not(:first-child) { border-left: none; }
+  .tab.active { background: var(--terra); color: #fff; border-color: var(--terra); }
+  .tab:hover:not(.active) { color: rgba(245,240,232,0.8); }
+
+  .menus-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+    margin-bottom: 3rem;
+  }
+  .menu-panel { display: none; }
+  .menu-panel.visible { display: contents; }
+  .menu-card {
+    border: 1px solid rgba(255,255,255,0.07); padding: 2.8rem;
+    position: relative; overflow: hidden; transition: background 0.3s;
+  }
+  .menu-card:hover { background: rgba(255,255,255,0.03); }
+  .menu-card.signature { background: var(--terra); border-color: var(--terra); }
+  .menu-card.signature:hover { background: var(--terra-light); }
+  .menu-tag {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--ochre);
+    background: rgba(255,255,255,0.08); display: inline-block;
+    padding: 5px 11px; margin-bottom: 1.5rem;
+  }
+  .menu-card.signature .menu-tag { background: rgba(255,255,255,0.18); color: #fff; }
+  .menu-name {
+    font-family: var(--display); font-size: 46px; font-weight: 300;
+    color: var(--cream); letter-spacing: 0.02em; margin-bottom: 0.8rem; line-height: 1;
+  }
+  .menu-card.signature .menu-name { color: #fff; }
+  .menu-desc {
+    font-size: 12px; font-weight: 300; color: rgba(245,240,232,0.5);
+    line-height: 1.8; margin-bottom: 2rem; max-width: 340px;
+  }
+  .menu-card.signature .menu-desc { color: rgba(255,255,255,0.75); }
+  .menu-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+  .menu-price { font-family: var(--display); font-size: 54px; font-weight: 300; color: var(--ochre); line-height: 1; }
+  .menu-card.signature .menu-price { color: #fff; }
+  .menu-meta { text-align: right; }
+  .menu-timing { font-size: 11px; color: rgba(245,240,232,0.4); line-height: 1.6; }
+  .menu-card.signature .menu-timing { color: rgba(255,255,255,0.6); }
+  .menu-accords {
+    margin-top: 1.8rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .accord-row {
+    display: flex; justify-content: space-between;
+    font-size: 11px; font-weight: 300; color: rgba(245,240,232,0.45);
+    padding: 4px 0;
+  }
+  .menu-card.signature .accord-row { color: rgba(255,255,255,0.65); }
+  .menus-cta { text-align: center; }
+
+  /* ─── AWARDS ─── */
+  .awards {
+    background: var(--cream); border-top: 1px solid rgba(26,46,31,0.1);
+    border-bottom: 1px solid rgba(26,46,31,0.1);
+    padding: 3rem 5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .award { text-align: center; }
+  .award-num {
+    font-family: var(--display); font-size: 46px; font-weight: 300;
+    color: var(--forest); line-height: 1;
+  }
+  .award-lbl { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-top: 5px; }
+  .award-sep { width: 1px; height: 52px; background: rgba(26,46,31,0.14); flex-shrink: 0; }
+  .award-text .award-lbl { text-align: left; margin-bottom: 6px; }
+  .award-text p { font-family: var(--display); font-size: 18px; font-weight: 300; color: var(--forest); line-height: 1.4; }
+
+  /* ─── TEAM ─── */
+  .team { background: var(--warm-white); padding: 7rem 4.5rem; }
+  .team-header { text-align: center; margin-bottom: 4.5rem; }
+  .team-header .display { font-size: 56px; color: var(--forest); }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .team-card {
+    position: relative; overflow: hidden; aspect-ratio: 3/4; background: var(--forest-mid);
+  }
+  .team-card img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top center;
+    filter: grayscale(0.2) brightness(0.82); display: block;
+    transition: transform 0.6s ease, filter 0.4s ease;
+  }
+  .team-card:hover img { transform: scale(1.05); filter: grayscale(0) brightness(0.88); }
+  .team-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,46,31,0.97) 0%, rgba(26,46,31,0.5) 60%, transparent 100%);
+    padding: 3rem 1.8rem 1.8rem;
+  }
+  .team-role { font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ochre); margin-bottom: 5px; }
+  .team-name { font-family: var(--display); font-size: 30px; font-weight: 300; color: var(--cream); line-height: 1.1; }
+  .team-bio { font-size: 11px; font-weight: 300; color: rgba(245,240,232,0.58); line-height: 1.65; margin-top: 8px; }
+  .team-geo { position: absolute; top: 1.5rem; right: 1.5rem; width: 26px; height: 26px; background: var(--terra); }
+
+  /* ─── GALLERY ─── */
+  .gallery { background: var(--charcoal); padding: 7rem 4.5rem; }
+  .gallery-header { margin-bottom: 3rem; }
+  .gallery-header .display { font-size: 44px; color: var(--cream); margin-top: 0.5rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 290px 290px;
+    gap: 3px;
+  }
+  .g-item { overflow: hidden; background: var(--forest-mid); }
+  .g-item:first-child { grid-row: 1 / 3; }
+  .g-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: brightness(0.82) saturate(0.92);
+    transition: transform 0.55s ease, filter 0.3s ease;
+  }
+  .g-item:hover img { transform: scale(1.06); filter: brightness(0.95) saturate(1.1); }
+
+  /* ─── VINS ─── */
+  .vins {
+    display: grid; grid-template-columns: 1fr 1fr; background: var(--warm-white);
+  }
+  .vins-left { padding: 7rem 4rem 7rem 5rem; }
+  .vins-left .display { font-size: 52px; color: var(--forest); margin-bottom: 2rem; }
+  .vins-left p { font-size: 13px; font-weight: 300; color: #4a4a44; line-height: 1.9; margin-bottom: 1.2rem; max-width: 420px; }
+  .vins-right { position: relative; overflow: hidden; min-height: 600px; }
+  .vins-right img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9) brightness(0.85); display: block; }
+  .vins-right-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(26,46,31,0.7) 100%);
+  }
+  .vins-caption {
+    position: absolute; bottom: 2.5rem; left: 2.5rem; right: 2.5rem;
+    font-family: var(--display); font-size: 22px; font-weight: 300;
+    font-style: italic; color: var(--cream); line-height: 1.4;
+  }
+
+  /* ─── CONTACT ─── */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; }
+  .contact-left {
+    background: var(--forest); padding: 7rem 4rem 7rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .contact-left .display { font-size: 52px; color: var(--cream); margin-bottom: 3.5rem; }
+  .c-row { margin-bottom: 2rem; }
+  .c-label { font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ochre); margin-bottom: 0.5rem; }
+  .c-value { font-size: 15px; font-weight: 300; color: var(--cream); line-height: 1.6; }
+  .c-value a { color: var(--cream); text-decoration: none; }
+  .c-value a:hover { color: var(--ochre); }
+  .contact-right { background: var(--cream); padding: 7rem 4rem 7rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .contact-right .display { font-size: 40px; color: var(--forest); margin-bottom: 2.5rem; }
+  .hours-table { width: 100%; border-collapse: collapse; }
+  .hours-table tr { border-bottom: 1px solid rgba(26,46,31,0.1); }
+  .hours-table td { padding: 14px 0; font-size: 13px; font-weight: 300; vertical-align: top; }
+  .hours-table .h-day { color: var(--sage); letter-spacing: 0.1em; text-transform: uppercase; font-size: 10px; font-weight: 500; width: 45%; }
+  .hours-table .h-time { color: var(--charcoal); line-height: 1.5; }
+  .hours-table .h-closed { color: #aaa; }
+  .hours-note { font-size: 12px; font-weight: 300; color: #888; line-height: 1.8; margin-top: 1.8rem; border-top: 1px solid rgba(26,46,31,0.1); padding-top: 1.5rem; }
+
+  /* ─── FAQ ─── */
+  .faq-section { background: var(--warm-white); padding: 7rem 5rem; }
+  .faq-section .display { font-size: 52px; color: var(--forest); margin-bottom: 3.5rem; }
+  .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .faq-item {
+    border-bottom: 1px solid rgba(26,46,31,0.1);
+    border-right: 1px solid rgba(26,46,31,0.1);
+    padding: 2rem 2.5rem; cursor: pointer; transition: background 0.2s;
+  }
+  .faq-item:nth-child(even) { border-right: none; }
+  .faq-item:hover { background: var(--warm-gray); }
+  .faq-q {
+    font-family: var(--display); font-size: 19px; font-weight: 400;
+    color: var(--forest); margin-bottom: 0; display: flex;
+    justify-content: space-between; align-items: flex-start; gap: 1rem;
+  }
+  .faq-arrow { color: var(--terra); font-size: 20px; flex-shrink: 0; transition: transform 0.3s; }
+  .faq-item.open .faq-arrow { transform: rotate(45deg); }
+  .faq-a {
+    font-size: 13px; font-weight: 300; color: #555; line-height: 1.8;
+    margin-top: 1rem; display: none;
+  }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--charcoal); padding: 2.5rem 5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .footer-logo { font-family: var(--display); font-size: 24px; font-weight: 300; color: rgba(245,240,232,0.45); letter-spacing: 0.18em; }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,240,232,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--ochre); }
+  .footer-right { font-size: 11px; color: rgba(245,240,232,0.3); letter-spacing: 0.08em; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    .nav { padding: 0 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vw; }
+    .hero-left { padding: 4rem 2.5rem; }
+    .hero-title { font-size: 60px; }
+    .philosophy, .contact, .vins { grid-template-columns: 1fr; }
+    .philosophy-visual { height: 60vw; }
+    .vins-right { min-height: 50vw; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .g-item:first-child { grid-row: auto; grid-column: 1 / 3; height: 55vw; }
+    .menus-grid { grid-template-columns: 1fr; }
+    .awards { justify-content: center; }
+    .award-sep { display: none; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .faq-item { border-right: none; }
+    .footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    .hero-title { font-size: 46px; }
+    .philosophy-text { padding: 4rem 2rem; }
+    .menus-section, .team, .gallery, .faq-section { padding: 5rem 2rem; }
+    .contact-left, .contact-right { padding: 4rem 2rem; }
+    .vins-left { padding: 4rem 2rem; }
+    .awards { padding: 2.5rem 2rem; }
+    .team-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Mâche</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophie</a></li>
+    <li><a href="#menus">Menus</a></li>
+    <li><a href="#team">L'équipe</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://mache.restaurant/reservation/" target="_blank" class="nav-cta">Réserver</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="eyebrow">Sélectionné par le Guide Michelin 2026</div>
+    <h1 class="hero-title">
+      Une cuisine<br>
+      <em>d'auteur</em>
+      Paris&nbsp;10e
+    </h1>
+    <p class="hero-sub">Chef Michaël Gamet et Jean Cercey vous invitent à un voyage gustatif en perpétuel mouvement — deux menus dégustation à l'aveugle, inspirés par 40 pays et les saisons.</p>
+    <div class="hero-actions">
+      <a href="https://mache.restaurant/reservation/" target="_blank" class="btn-primary">Réserver une table</a>
+      <a href="#menus" class="btn-ghost">Découvrir les menus</a>
+    </div>
+    <div class="hero-geo">
+      <div class="geo-block" style="height:65px"></div>
+      <div class="geo-block" style="height:42px;opacity:0.45"></div>
+      <div class="geo-block" style="height:82px;opacity:0.3"></div>
+      <div class="geo-block" style="height:28px;opacity:0.18"></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img"
+      src="https://mache.restaurant/wp-content/uploads/2025/05/MACHE-56-scaled.jpg"
+      alt="Cuisine Mâche Paris"
+    />
+    <div class="hero-fade"></div>
+    <div class="michelin-badge">
+      <div class="m-icon">✦</div>
+      <div class="m-text">Guide Michelin<br>Sélection 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track" id="marquee">
+    <span>61 rue de Chabrol · Paris 10e</span><span class="dot">·</span>
+    <span>4,8/5 Google — 700+ avis</span><span class="dot">·</span>
+    <span>Classé 21e meilleur restaurant de France 2025</span><span class="dot">·</span>
+    <span>9,7/10 sur TheFork</span><span class="dot">·</span>
+    <span>Guide Michelin 2026</span><span class="dot">·</span>
+    <span>Menus dégustation à l'aveugle</span><span class="dot">·</span>
+    <span>+33 (0)9 83 40 60 04</span><span class="dot">·</span>
+    <span>@mache.restaurant</span><span class="dot">·</span>
+    <span>61 rue de Chabrol · Paris 10e</span><span class="dot">·</span>
+    <span>4,8/5 Google — 700+ avis</span><span class="dot">·</span>
+    <span>Classé 21e meilleur restaurant de France 2025</span><span class="dot">·</span>
+    <span>9,7/10 sur TheFork</span><span class="dot">·</span>
+    <span>Guide Michelin 2026</span><span class="dot">·</span>
+    <span>Menus dégustation à l'aveugle</span><span class="dot">·</span>
+    <span>+33 (0)9 83 40 60 04</span><span class="dot">·</span>
+    <span>@mache.restaurant</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-text">
+    <div class="label label-terra">Notre philosophie</div>
+    <h2 class="display" style="font-size:58px;color:var(--forest);margin-bottom:2rem">
+      Faire un pas<br><em>de côté</em>
+    </h2>
+    <p>Dans un espace influencé par le mouvement Memphis Milano, Mâche est un vivier singulier de créativité. Curiosité, inclusivité et ouverture sur le monde guident notre philosophie : celle de "faire découvrir".</p>
+    <p>Chef Michaël Gamet, 29 ans, défend une cuisine d'accords vifs et étonnants — marquée par ses voyages dans près de 40 pays et ses passages en maisons étoilées : La Table d'Eugène, Astrance.</p>
+    <p>Un décor imaginé par l'architecte Charles du Pouget, inspiré du designer Ettore Sottsass — les mêmes contrastes, les mêmes textures, les mêmes surprises que dans l'assiette.</p>
+    <a href="#menus" class="btn-primary" style="margin-top:1.5rem;align-self:flex-start">Voir nos menus</a>
+  </div>
+  <div class="philosophy-visual">
+    <img class="philosophy-img"
+      src="https://mache.restaurant/wp-content/uploads/2025/07/Salle-1-1-scaled.jpeg"
+      alt="Salle Mâche Paris"
+    />
+    <div class="phi-accent-tl"></div>
+    <div class="phi-accent-br"></div>
+    <div class="phi-quote">
+      <blockquote>"Une vision qui ne défend que le parti pris de s'exprimer pleinement et déséquilibrer les attentes."</blockquote>
+      <cite>— Michaël Gamet, Chef</cite>
+    </div>
+  </div>
+</section>
+
+<!-- MENUS -->
+<section class="menus-section" id="menus">
+  <div class="menus-top">
+    <div>
+      <div class="label label-ochre">Notre carte</div>
+      <h2 class="display" style="font-size:48px;color:var(--cream)">Menus dégustation</h2>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-panel="diner" onclick="switchTab(this,'diner')">Dîner</button>
+      <button class="tab" data-panel="dejeuner" onclick="switchTab(this,'dejeuner')">Déjeuner</button>
+    </div>
+  </div>
+
+  <div class="menus-grid">
+    <!-- DÎNER -->
+    <div class="menu-panel visible" id="panel-diner">
+      <div class="menu-card">
+        <div class="menu-tag">4 temps · Dîner</div>
+        <div class="menu-name">Memphis</div>
+        <p class="menu-desc">Quatre créations à l'aveugle, jouant de contrastes, de textures et d'envies de voyages. La porte d'entrée idéale dans l'univers Mâche.</p>
+        <div class="menu-bottom">
+          <div class="menu-price">80€</div>
+          <div class="menu-meta">
+            <div class="menu-timing">Mardi – Samedi<br>19h00 – 21h00</div>
+          </div>
+        </div>
+        <div class="menu-accords">
+          <div class="accord-row"><span>Accord mets &amp; vins</span><span>+45€</span></div>
+          <div class="accord-row"><span>Accord sans alcool</span><span>+35€</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-panel visible" id="panel-diner-sig">
+      <div class="menu-card signature">
+        <div class="menu-tag">✦ Signature · 6 temps</div>
+        <div class="menu-name">Sottsass</div>
+        <p class="menu-desc">Notre menu signature — une odyssée en six actes. Inspiré des voyages de Michaël, libre de toute posture, en perpétuel mouvement.</p>
+        <div class="menu-bottom">
+          <div class="menu-price">105€</div>
+          <div class="menu-meta">
+            <div class="menu-timing">Mardi – Samedi<br>19h00 – 21h00</div>
+          </div>
+        </div>
+        <div class="menu-accords">
+          <div class="accord-row"><span>Accord mets &amp; vins</span><span>+60€</span></div>
+          <div class="accord-row"><span>Accord sans alcool</span><span>+50€</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- DÉJEUNER (hidden by default) -->
+    <div class="menu-panel" id="panel-dejeuner">
+      <div class="menu-card">
+        <div class="menu-tag">3 temps · Vendredi midi</div>
+        <div class="menu-name">Ettore</div>
+        <p class="menu-desc">Un menu imaginé pour le déjeuner, dans un format plus direct, précis et vivant. Aucun accord proposé — boissons choisies à la carte.</p>
+        <div class="menu-bottom">
+          <div class="menu-price">52€</div>
+          <div class="menu-meta">
+            <div class="menu-timing">Vendredi uniquement<br>12h00 – 13h30</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-panel" id="panel-dejeuner-sig">
+      <div class="menu-card signature">
+        <div class="menu-tag">✦ Signature · 6 temps</div>
+        <div class="menu-name">Sottsass</div>
+        <p class="menu-desc">Le menu signature disponible aussi le vendredi midi — pour ceux qui souhaitent une expérience gastronomique complète en plein jour.</p>
+        <div class="menu-bottom">
+          <div class="menu-price">105€</div>
+          <div class="menu-meta">
+            <div class="menu-timing">Vendredi uniquement<br>jusqu'à 13h00</div>
+          </div>
+        </div>
+        <div class="menu-accords">
+          <div class="accord-row"><span>Accord mets &amp; vins</span><span>+60€</span></div>
+          <div class="accord-row"><span>Accord sans alcool</span><span>+50€</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menus-cta">
+    <p style="font-size:12px;color:rgba(245,240,232,0.4);margin-bottom:1.5rem;letter-spacing:0.08em">
+      Dress code : le vôtre · Allergies précisées à la réservation · Un seul service par soir
+    </p>
+    <a href="https://mache.restaurant/reservation/" target="_blank" class="btn-ghost">Réserver maintenant →</a>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<div class="awards">
+  <div class="award">
+    <div class="award-num">4,8/5</div>
+    <div class="award-lbl">Google · 700+ avis</div>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award">
+    <div class="award-num">9,7/10</div>
+    <div class="award-lbl">TheFork · 300+ avis</div>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award">
+    <div class="award-num">4,8/5</div>
+    <div class="award-lbl">TripAdvisor · 200+ avis</div>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award-text">
+    <div class="award-lbl">Classement TheFork France 2025</div>
+    <p>21e sur les 100 meilleurs<br>restaurants de France</p>
+  </div>
+  <div class="award-sep"></div>
+  <div class="award-text">
+    <div class="award-lbl">Presse &amp; guides</div>
+    <p>Sélectionné par le<br>Guide Michelin 2026</p>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="team-header">
+    <div class="label label-terra" style="justify-content:center;display:flex">L'équipe</div>
+    <h2 class="display" style="font-size:56px;color:var(--forest);margin-top:0.6rem">Derrière <em>Mâche</em></h2>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/05/22-09-Mika-2-scaled-1-683x1024.jpg" alt="Michaël Gamet, Chef" />
+      <div class="team-geo"></div>
+      <div class="team-overlay">
+        <div class="team-role">Chef de cuisine</div>
+        <div class="team-name">Michaël Gamet</div>
+        <div class="team-bio">Voyageur de 40 pays, formé à La Table d'Eugène & Astrance. 29 ans. Une identité culinaire entre instinct, maîtrise et perpétuel étonnement.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/05/mache-restaurant-paris10-vincent-equipe.jpg" alt="Vincent, Fondateur" />
+      <div class="team-overlay">
+        <div class="team-role">Fondateur</div>
+        <div class="team-name">Vincent</div>
+        <div class="team-bio">Consultant, directeur d'hôtel, secrétaire général — et enfin restaurateur. Il orchestre la vision et les talents de l'aventure Mâche.</div>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/05/25-01-Jean-copie-scaled-1-670x1024.jpg" alt="Jean Cercey, Sommelier" />
+      <div class="team-overlay">
+        <div class="team-role">Directeur de salle · Sommelier</div>
+        <div class="team-name">Jean Cercey</div>
+        <div class="team-bio">Passion des vins vivants, accords inspirés. Il incarne l'ADN de Mâche en salle : chaleur, curiosité, précision au service de chaque plat.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <div class="label label-ochre">La table</div>
+    <h2 class="display" style="font-size:44px;color:var(--cream)">Nos <em style="color:var(--ochre)">assiettes</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/05/MACHE_FEV-53-scaled.jpg" alt="Plat Mâche" />
+    </div>
+    <div class="g-item">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/05/MACHE-73-scaled.jpg" alt="Création Mâche" />
+    </div>
+    <div class="g-item">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/05/MACHE_FEV-16-scaled.jpg" alt="Plat Mâche" />
+    </div>
+    <div class="g-item">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/05/MACHE-79-scaled.jpg" alt="Plat Mâche" />
+    </div>
+    <div class="g-item">
+      <img src="https://mache.restaurant/wp-content/uploads/2025/07/Salle-3-1-scaled.jpeg" alt="Salle Mâche" />
+    </div>
+  </div>
+</section>
+
+<!-- VINS -->
+<section class="vins">
+  <div class="vins-left">
+    <div class="label label-terra">Vins &amp; boissons</div>
+    <h2 class="display" style="font-size:52px;color:var(--forest);margin-bottom:2rem">
+      Des vins<br><em>vivants</em>
+    </h2>
+    <p>Incarnée par la passion de Jean Cercey, notre sélection concise de vins, spiritueux, cocktails et boissons sans alcool répond aux mêmes valeurs de sincérité et de liberté.</p>
+    <p>Régions viticoles françaises et pays du monde se côtoient, libres de toute posture, au service d'une cuisine en perpétuel mouvement.</p>
+    <p>Les boissons sans alcool explorent le monde des cueillettes, fermentations, infusions et macérations. Les accords ne sont jamais figés — ils naissent et évoluent au rythme des créations.</p>
+    <a href="https://mache.restaurant/menu#boisson" target="_blank" class="btn-primary" style="margin-top:1.5rem;align-self:flex-start">Voir la carte des vins</a>
+  </div>
+  <div class="vins-right">
+    <img src="https://mache.restaurant/wp-content/uploads/2025/05/MACHE_FEV-21-scaled.jpg" alt="Vins Mâche" />
+    <div class="vins-right-overlay"></div>
+    <div class="vins-caption">"Les accords ne sont jamais figés — ils naissent au rythme des créations."</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <h2 class="display" style="font-size:52px;color:var(--cream);margin-bottom:3.5rem">
+      Venez nous<br><em>rendre visite</em>
+    </h2>
+    <div class="c-row">
+      <div class="c-label">Adresse</div>
+      <div class="c-value">
+        <a href="https://maps.app.goo.gl/J7QRjq4oRTKKQUHF6" target="_blank">
+          61 rue de Chabrol<br>75010 Paris
+        </a>
+      </div>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Téléphone</div>
+      <div class="c-value"><a href="tel:0983406004">+33 (0)9 83 40 60 04</a></div>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Email</div>
+      <div class="c-value"><a href="mailto:reservation@mache.restaurant">reservation@mache.restaurant</a></div>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Instagram</div>
+      <div class="c-value"><a href="https://www.instagram.com/mache.restaurant/" target="_blank">@mache.restaurant</a></div>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Privatisation</div>
+      <div class="c-value"><a href="https://mache.restaurant/privatisation" target="_blank">Demande de privatisation →</a></div>
+    </div>
+    <div class="c-row">
+      <div class="c-label">Cartes cadeaux</div>
+      <div class="c-value"><a href="https://macherestaurant.bonkdo.com/fr/" target="_blank">Offrir Mâche en cadeau →</a></div>
+    </div>
+    <a href="https://mache.restaurant/reservation/" target="_blank" class="btn-primary" style="margin-top:2rem">Réserver maintenant</a>
+  </div>
+  <div class="contact-right">
+    <div class="label label-terra">Horaires</div>
+    <h3 class="display" style="font-size:40px;color:var(--forest);margin-bottom:2.5rem">Quand <em>nous trouver</em></h3>
+    <table class="hours-table">
+      <tr>
+        <td class="h-day">Lundi</td>
+        <td class="h-time h-closed">Fermé</td>
+      </tr>
+      <tr>
+        <td class="h-day">Mardi – Jeudi</td>
+        <td class="h-time">Dîner · 19h00 – 21h00</td>
+      </tr>
+      <tr>
+        <td class="h-day">Vendredi</td>
+        <td class="h-time">Déjeuner · 12h00 – 13h30<br>Dîner · 19h00 – 21h00</td>
+      </tr>
+      <tr>
+        <td class="h-day">Samedi</td>
+        <td class="h-time">Dîner · 19h00 – 21h00</td>
+      </tr>
+      <tr>
+        <td class="h-day">Dimanche</td>
+        <td class="h-time h-closed">Fermé</td>
+      </tr>
+    </table>
+    <p class="hours-note">Un seul service par soir. Profitez de votre dîner à votre rythme, sans contrainte de temps. Dress code : le vôtre. Merci de préciser allergies et intolérances lors de la réservation.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="label label-terra">Questions fréquentes</div>
+  <h2 class="display" style="font-size:52px;color:var(--forest);margin-bottom:3.5rem">FAQ</h2>
+  <div class="faq-grid">
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Qu'est-ce qu'un menu dégustation ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Un menu dégustation est une succession de plusieurs plats servis en carte blanche, permettant de découvrir une variété de saveurs et de spécialités culinaires. Il est conçu pour offrir une expérience gastronomique complète et progressive.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Peut-on modifier les menus ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Nous demandons à l'ensemble des convives d'une table de sélectionner le même menu. Cependant, nous pouvons adapter un ou plusieurs menus selon vos préférences ou allergies. Le menu Memphis est disponible en version végétarienne sur demande lors de la réservation. Nous ne proposons pas de menu végan.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Les boissons sont-elles incluses ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Les boissons ne sont pas incluses dans nos menus. Nous proposons des accords avec ou sans alcool, des vins au verre ou en bouteille ainsi qu'un vaste choix de boissons sans alcool. L'eau microfiltrée sur place est facturée 4€ par convive.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Quel est le dress code ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Le vôtre sera le nôtre.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Comment gérer mes allergies ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Merci de nous indiquer vos allergies et intolérances lors de la réservation. Nos menus sont adaptables pour les régimes sans lactose et sans gluten. Nous ne proposons pas de menu végan.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Combien de temps dure un repas ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Selon le menu choisi, un repas dure en moyenne entre 2 et 3 heures. Comme nous proposons un seul service par soir, vous pouvez pleinement profiter de votre dîner à votre rythme, sans contrainte de temps.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Puis-je privatiser le restaurant ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Oui, Mâche est disponible en privatisation pour vos événements professionnels ou personnels. Contactez-nous via la page dédiée sur notre site pour une demande sur mesure.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Recrutement : comment postuler ? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Nous sommes toujours à la recherche de nouveaux talents. Envoyez votre candidature par mail à reservation@mache.restaurant.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Mâche</div>
+  <div class="footer-links">
+    <a href="https://mache.restaurant/mentions-legales/" target="_blank">Mentions légales</a>
+    <a href="https://mache.restaurant/cgu/" target="_blank">CGU</a>
+    <a href="https://mache.restaurant/politique-de-confidentialite-cookies/" target="_blank">Confidentialité</a>
+    <a href="https://mache.restaurant/mediation-de-la-consommation/" target="_blank">Médiation</a>
+    <a href="mailto:reservation@mache.restaurant">Recrutement</a>
+  </div>
+  <div class="footer-right">© 2026 · Restaurant Mâche · 61 rue de Chabrol, 75010 Paris</div>
+</footer>
+
+<script>
+  /* Nav shadow on scroll */
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* Menu tabs */
+  function switchTab(btn, panel) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const isDiner = panel === 'diner';
+    document.getElementById('panel-diner').classList.toggle('visible', isDiner);
+    document.getElementById('panel-diner-sig').classList.toggle('visible', isDiner);
+    document.getElementById('panel-dejeuner').classList.toggle('visible', !isDiner);
+    document.getElementById('panel-dejeuner-sig').classList.toggle('visible', !isDiner);
+  }
+
+  /* FAQ accordion */
+  function toggleFaq(item) {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  /* Smooth scroll for nav links */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
